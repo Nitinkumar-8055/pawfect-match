@@ -12,7 +12,7 @@ A responsive pet adoption web application featuring a lifestyle compatibility qu
 
 </div>
 
----
+-------
 
 ## ✨ Key Features
 
