@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Favourites | Pawfect Match</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="app.css">
+
+    <style>
+        .favourites-intro {
+            text-align: center;
+            padding: 65px 20px 35px;
+        }
+
+        .favourites-intro h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            margin: 12px 0;
+        }
+
+        .favourites-intro h1 em {
+            color: #d8747a;
+        }
+
+        .favourites-intro p {
+            max-width: 600px;
+            margin: auto;
+            line-height: 1.7;
+        }
+
+        .favourite-summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 25px 0;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .favourite-count {
+            background: #fff0ed;
+            color: #c45f69;
+            padding: 10px 18px;
+            border-radius: 30px;
+            font-weight: 700;
+        }
+
+        .favourite-card {
+            position: relative;
+        }
+
+        .favourite-card .pet-art {
+            height: 220px;
+        }
+
+        .remove-favourite {
+            margin-top: 12px;
+            padding: 10px 14px;
+            border: 1px solid #e5b5b5;
+            border-radius: 9px;
+            background: #fff5f4;
+            color: #c45f69;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .remove-favourite:hover {
+            background: #d8747a;
+            color: white;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 65px 20px;
+            background: #fffaf7;
+            border: 1px dashed #e8cfc6;
+            border-radius: 20px;
+            margin: 30px 0 60px;
+        }
+
+        .empty-state .empty-icon {
+            font-size: 65px;
+            margin-bottom: 15px;
+        }
+
+        .empty-state h2 {
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            margin-bottom: 25px;
+        }
+
+        .favourite-card .favourite-btn {
+            display: none;
+        }
+
+        @media(max-width: 600px) {
+            .favourite-summary {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .favourite-card .pet-art {
+                height: 190px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="header">
+
+        <a class="logo" href="index.html">🐾 Pawfect Match</a>
+
+        <nav class="nav">
+            <a href="index.html">Home</a>
+            <a href="discover.html">Discover</a>
+            <a href="favourites.html">Favourites ♥</a>
+            <a href="preferences.html">Preferences</a>
+            <a href="how-it-works.html">How it works</a>
+            <a href="about.html">About</a>
+        </nav>
+
+        <a class="cta" href="discover.html">Meet pets</a>
+
+    </header>
+
+
+    <main class="wrap">
+
+        <!-- Intro Section -->
+        <section class="favourites-intro">
+
+            <span class="eyebrow">YOUR LITTLE COLLECTION OF LOVE</span>
+
+            <h1>Your Favourite <em>Companions ♥</em></h1>
+
+            <p>
+                All the adorable pets you have saved in one place.
+                Explore their profiles and find your perfect companion.
+            </p>
+
+        </section>
+
+
+        <!-- Favourite Summary -->
+        <div class="favourite-summary">
+
+            <div>
+                <h2>Saved Pets</h2>
+                <p>Your most-loved furry friends.</p>
+            </div>
+
+            <span class="favourite-count" id="favouriteCount">
+                0 Pets Saved
+            </span>
+
+        </div>
+
+
+        <!-- Favourite Cards -->
+        <section>
+
+            <div class="grid" id="favouriteGrid"></div>
+
+            <!-- Empty State -->
+            <div class="empty-state" id="emptyState" style="display:none;">
+
+                <div class="empty-icon">♡</div>
+
+                <h2>No favourites yet!</h2>
+
+                <p>
+                    You haven't saved any pets yet.
+                    Visit our Discover page and save the pets you love.
+                </p>
+
+                <a href="discover.html" class="btn">
+                    Explore Pets →
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+
+        <a class="logo" href="index.html">🐾 Pawfect Match</a>
+
+        <p>Made with love for paws, whiskers, and forever homes.</p>
+
+        <a href="adoption-checklist.html">Adoption checklist</a>
+
+        <a href="contact.html">Contact</a>
+
+    </footer>
+
+
+    <script>
+
+        // Pet information
+        const petData = {
+
+            Buddy: {
+                breed: "Golden Retriever",
+                age: "2 years",
+                type: "Dog",
+                personality: "Playful",
+                image: "https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=900&q=80",
+                page: "pet-buddy.html"
+            },
+
+            Luna: {
+                breed: "Domestic Shorthair",
+                age: "1 year",
+                type: "Cat",
+                personality: "Gentle",
+                image: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=900&q=80",
+                page: "pet-luna.html"
+            },
+
+            Mochi: {
+                breed: "Mini Lop Rabbit",
+                age: "8 months",
+                type: "Small Pet",
+                personality: "Easygoing",
+                image: "https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=900&q=80",
+                page: "pet-mochi.html"
+            },
+
+            Coco: {
+                breed: "Indie Dog",
+                age: "3 years",
+                type: "Dog",
+                personality: "Loyal",
+                image: "https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=900&q=80",
+                page: "pet-coco.html"
+            },
+
+            Pepper: {
+                breed: "Tabby Cat",
+                age: "2 years",
+                type: "Cat",
+                personality: "Curious",
+                image: "https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=900&q=80",
+                page: "pet-pepper.html"
+            },
+
+            Sunny: {
+                breed: "Budgie",
+                age: "1 year",
+                type: "Bird",
+                personality: "Chatty",
+                image: "https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=900&q=80",
+                page: "pet-sunny.html"
+            },
+
+            Max: {
+                breed: "Labrador Mix",
+                age: "4 years",
+                type: "Dog",
+                personality: "Gentle",
+                image: "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=900&q=80",
+                page: "pet-max.html"
+            },
+
+            Miso: {
+                breed: "Calico Cat",
+                age: "3 years",
+                type: "Cat",
+                personality: "Cuddly",
+                image: "https://images.unsplash.com/photo-1511044568932-338cba0ad803?auto=format&fit=crop&w=900&q=80",
+                page: "pet-miso.html"
+            },
+
+            Peanut: {
+                breed: "Hamster",
+                age: "6 months",
+                type: "Small Pet",
+                personality: "Curious",
+                image: "https://images.unsplash.com/photo-1425082661705-1834bfd09dca?auto=format&fit=crop&w=900&q=80",
+                page: "pet-peanut.html"
+            },
+
+            Sky: {
+                breed: "Finch",
+                age: "10 months",
+                type: "Bird",
+                personality: "Gentle",
+                image: "https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=900&q=80",
+                page: "discover.html"
+            }
+
+        };
+
+
+        const grid = document.getElementById("favouriteGrid");
+        const emptyState = document.getElementById("emptyState");
+        const count = document.getElementById("favouriteCount");
+
+
+        // Load saved favourites
+        function loadFavourites() {
+
+            const favourites = JSON.parse(
+                localStorage.getItem("pawfectFavourites") || "[]"
+            );
+
+            grid.innerHTML = "";
+
+            count.textContent =
+                favourites.length + (favourites.length === 1 ? " Pet Saved" : " Pets Saved");
+
+
+            if (favourites.length === 0) {
+
+                emptyState.style.display = "block";
+
+                return;
+
+            }
+
+            emptyState.style.display = "none";
+
+
+            favourites.forEach(function(name) {
+
+                const pet = petData[name];
+
+                if (!pet) return;
+
+
+                const card = document.createElement("article");
+
+                card.className = "card favourite-card";
+
+
+                card.innerHTML = `
+
+                    <a href="${pet.page}" class="pet-art">
+
+                        <img src="${pet.image}"
+                             alt="${name}"
+                             loading="lazy">
+
+                        <b class="tag">${pet.personality}</b>
+
+                    </a>
+
+                    <div class="pet-meta">
+
+                        <div>
+
+                            <h3>${name}</h3>
+
+                            <p>${pet.breed} · ${pet.age}</p>
+
+                        </div>
+
+                        <span class="score">${pet.type}</span>
+
+                    </div>
+
+                    <div class="actions">
+
+                        <a href="${pet.page}" class="btn">
+                            View Profile →
+                        </a>
+
+                        <button class="remove-favourite"
+                                data-name="${name}">
+                            ♥ Remove
+                        </button>
+
+                    </div>
+
+                `;
+
+
+                grid.appendChild(card);
+
+            });
+
+
+            // Remove favourite functionality
+            document.querySelectorAll(".remove-favourite").forEach(function(button) {
+
+                button.addEventListener("click", function() {
+
+                    const petName = this.dataset.name;
+
+                    let saved = JSON.parse(
+                        localStorage.getItem("pawfectFavourites") || "[]"
+                    );
+
+                    saved = saved.filter(function(name) {
+                        return name !== petName;
+                    });
+
+                    localStorage.setItem(
+                        "pawfectFavourites",
+                        JSON.stringify(saved)
+                    );
+
+                    loadFavourites();
+
+                });
+
+            });
+
+        }
+
+
+        // Run on page load
+        loadFavourites();
+
+    </script>
+
+</body>
+</html>
