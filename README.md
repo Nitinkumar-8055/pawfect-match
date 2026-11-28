@@ -53,3 +53,15 @@ pawfect-match/
 ├── app.css             # Stacked card deck, match pills & favourite buttons
 ├── app.js              # Scoring algorithm, drag/touch physics & localStorage state
 └── README.md           # Project documentation
+
+---
+
+## 👥 Team & Contributors
+
+| Name | GitHub Profile |
+| :--- | :--- |
+| **Nitin Kumar** | [@Nitinkumar-8055](https://github.com/Nitinkumar-8055) |
+| **Nishant Sorout** | [@nishant98175](https://github.com/nishant98175) |
+| **Manshi Maheshwari** | [@mansi-png](https://github.com/mansi-png) |
+| **Mohit Soni** | [@mohitsoni70](https://github.com/mohitsoni70) |
+| **Paras Varshney** | — |
