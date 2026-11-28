@@ -177,7 +177,9 @@ document.addEventListener("DOMContentLoaded", function () {
       setTimeout(function () {
         card.remove();
         if (swipeCard.children.length === 0) {
-          swipeCard.style.height = "auto";
+          swipeCard.style.display = "flex";
+          swipeCard.style.flexDirection = "column";
+          swipeCard.style.justifyContent = "center";
           swipeCard.style.padding = "28px";
           swipeCard.innerHTML = "<h2>You've met everyone!</h2><p>Your liked pets are saved in your browser.</p><div class='actions' style='justify-content:center'><a class='btn dark' href='preferences.html'>Change preferences</a><a class='btn' href='discover.html'>Discover pets</a></div>";
         }
