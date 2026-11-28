@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preferences | Pawfect Match</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="app.css">
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+    <header class="header"><a class="logo" href="index.html">🐾 Pawfect Match</a>
+        <nav class="nav"><a href="index.html">Home</a><a href="discover.html">Discover</a><a
+                href="preferences.html">Preferences</a><a href="how-it-works.html">How it works</a><a
+                href="about.html">About</a></nav><a class="cta" href="discover.html">Meet pets</a>
+    </header>
+    <main class="wrap">
+        <div class="intro"><span class="eyebrow">LET'S FIND YOUR VIBE</span>
+            <h1>What does your <em>ideal friend</em> look like?</h1>
+            <p>Choose your preferences and get a simple sample match score.</p>
+        </div>
+        <form class="panel" id="matchForm">
+            <h2>01 · Which kind of pet?</h2>
+            <div class="choices">
+                <label class="choice"><input type="radio" name="petType" value="dog" required><span
+                        class="choice-photo"><img
+                            src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=900&q=80"
+                            alt="Sample photo for Buddy" loading="lazy"></span>Dog</label>
+                <label class="choice"><input type="radio" name="petType" value="cat"><span class="choice-photo"><img
+                            src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=900&q=80"
+                            alt="Sample photo for Luna" loading="lazy"></span>Cat</label>
+                <label class="choice"><input type="radio" name="petType" value="small"><span class="choice-photo"><img
+                            src="https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=900&q=80"
+                            alt="Sample photo for Mochi" loading="lazy"></span>Small pet</label>
+                <label class="choice"><input type="radio" name="petType" value="bird"><span class="choice-photo"><img
+                            src="https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=900&q=80"
+                            alt="Sample photo for Sunny" loading="lazy"></span>Bird</label>
+                <label class="choice"><input type="radio" name="petType" value="any"><span class="choice-photo"><img
+                            src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=900&q=80"
+                            alt="Sample photo for Coco" loading="lazy"></span>Any pet</label>
+            </div>
+            <h2>02 · Your everyday rhythm</h2>
+            <div class="tabs">
+                <label><input type="radio" name="lifestyle" value="relaxed" required> Relaxed at home</label>
+                <label><input type="radio" name="lifestyle" value="walks"> Daily walks</label>
+                <label><input type="radio" name="lifestyle" value="active"> Active adventures</label>
+            </div>
+            <h2>03 · Your living space</h2>
+            <div class="tabs">
+                <label><input type="radio" name="home" value="apartment" required> Apartment</label>
+                <label><input type="radio" name="home" value="yard"> House with yard</label>
+                <label><input type="radio" name="home" value="family"> Family home</label>
+            </div>
+            <button class="btn" type="submit">Calculate my match →</button>
+            <div id="matchResult" class="notice" style="display:none" aria-live="polite"></div>
+        </form>
+    </main>
+    <footer><a class="logo" href="index.html">🐾 Pawfect Match</a>
+        <p>Made with love for paws, whiskers, and forever homes.</p><a href="adoption-checklist.html">Adoption
+            checklist</a><a href="contact.html">Contact</a>
+    </footer>
+</body>
+
+</html>
