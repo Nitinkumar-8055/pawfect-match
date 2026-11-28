@@ -1,30 +1,55 @@
-PAWFECT MATCH — HTML + CSS + BASIC JAVASCRIPT
+<div align="center">
 
-HOW TO RUN
-1. Extract the ZIP file.
-2. Open the pawfect_match_js folder.
-3. Double-click index.html (or open it with VS Code and Live Server).
+# 🐾 Pawfect Match
+### Swipe into a friendship.
 
-TECHNOLOGIES
-- HTML5: page structure
-- CSS3: styling and responsive layout
-- Basic JavaScript: search, filtering, favourites, preference score, swipe actions, and form validation
-- localStorage: saves favourites and preferences in the same browser
+A responsive pet adoption web application featuring a lifestyle compatibility quiz, weighted match percentage scoring, and an interactive Tinder-style swipe interface—built entirely with vanilla HTML, CSS, and JavaScript.
 
-JAVASCRIPT FEATURES
-1. Discover: search pets by name/breed and filter by category.
-2. Favourite: save/remove favourite pets; saved list stays after refresh in the same browser.
-3. Preferences: select pet type, lifestyle, and home type; calculate a simple demo match score.
-4. Swipe: Like or Skip pets; Likes are saved in browser favourites.
-5. Contact: required-field and email validation, then show a demo confirmation.
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-e07a7e?style=for-the-badge)](https://nitinkumar-8055.github.io/pawfect-match/)
+[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](#)
+[![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)](#)
+[![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](#)
 
-IMPORTANT LIMITATIONS
-- This is a frontend project only. No backend, database, login, or real adoption service is connected.
-- Contact messages are NOT emailed or stored.
-- Favourites and preferences use browser localStorage and stay on that browser/device.
-- Match score is a simple demonstration formula, not an actual AI recommendation.
+</div>
 
-PROJECT FILES
-All original HTML pages and style.css are retained. app.js contains JavaScript and app.css contains small styles for the new controls.
+---
 
-Photos are illustrative remote Unsplash images, not verified photos of actual adoptable pets. Internet access is required; image URLs have not been live-tested. Preferences uses radio buttons and displays the score on the same page.
+## ✨ Key Features
+
+- **🎯 Lifestyle Compatibility Quiz (`preferences.html`):** Collects user preferences across pet species (`dog`, `cat`, `small`, `bird`, or `any`), daily rhythm (`active`, `walks`, `relaxed`), and living space (`apartment`, `yard`, `family`), persisting selections in `localStorage`.
+- **📊 Weighted Match Scoring Algorithm:** Evaluates every pet against saved user preferences to calculate a personalized **Match %** (`40%` base score + `30%` species + `15%` lifestyle + `15%` home) and automatically sorts cards from highest to lowest compatibility.
+- **🃏 Tinder-Style Swipe Deck (`swipe.html`):**
+  - Supports real-time **desktop mouse dragging** and **mobile touch swiping** using `translateX` and `rotate` CSS transforms.
+  - Displays dynamic **LIKE** and **NOPE** stamps as you drag past the threshold, alongside **♥ Like** and **× Skip** action buttons.
+- **❤️ Persistent Favourites & Live Filtering (`discover.html`):** Swiping right or saving a pet persists your choices in `localStorage` (`pawfectFavourites`) across sessions, paired with instant keyword search and category filtering.
+- **📋 Complete Adoption Flow:** Includes dedicated pet profile pages (`pet-*.html`), a step-by-step adoption guide (`how-it-works.html`), an interactive readiness checklist (`checklist.html`), and a validated contact form (`contact.html`).
+
+---
+
+## 🧠 How the Matching & Swipe Engine Works
+
+| Step | Page | Mechanism |
+| :--- | :--- | :--- |
+| **1. Capture Preferences** | `preferences.html` | Intercepts form submission, validates selections, and saves JSON data to `localStorage.pawfectPreferences`. |
+| **2. Score & Rank** | `swipe.html` | Computes a compatibility score (`40%–100%`) per pet, sorts descending, and reverses the array so the top match renders on top of the `position: absolute` card stack. |
+| **3. Drag Physics** | `swipe.html` | Tracks horizontal pointer delta (`currentX = clientX - startX`) via mouse/touch listeners; crossing `±85px` triggers `swipeOut()` fly-out animations and saves likes to `localStorage.pawfectFavourites`. |
+
+---
+
+## 📂 Project Structure
+
+```text
+pawfect-match/
+├── index.html          # Landing page & featured pets
+├── preferences.html    # 3-step lifestyle & home compatibility form
+├── swipe.html          # Ranked Tinder-style swipe card stack
+├── discover.html       # Searchable & filterable pet directory
+├── how-it-works.html   # Step-by-step adoption workflow
+├── checklist.html      # Pre-adoption readiness checklist
+├── about.html          # Project overview & mission
+├── contact.html        # Client-side validated contact form
+├── pet-*.html          # Individual pet detail pages (10 pets)
+├── style.css           # Global layout, sticky header, flexbox footer & theme
+├── app.css             # Stacked card deck, match pills & favourite buttons
+├── app.js              # Scoring algorithm, drag/touch physics & localStorage state
+└── README.md           # Project documentation
